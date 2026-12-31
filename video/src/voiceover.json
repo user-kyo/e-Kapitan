@@ -1,0 +1,944 @@
+[
+ {
+  "id": "s01-hook",
+  "file": "voiceover/s01-hook.mp3",
+  "durationMs": 5988,
+  "words": [
+   {
+    "text": "Seven",
+    "startMs": 100,
+    "endMs": 550
+   },
+   {
+    "text": "in",
+    "startMs": 575,
+    "endMs": 662
+   },
+   {
+    "text": "the",
+    "startMs": 712,
+    "endMs": 762
+   },
+   {
+    "text": "morning",
+    "startMs": 800,
+    "endMs": 1200
+   },
+   {
+    "text": "The",
+    "startMs": 2162,
+    "endMs": 2262
+   },
+   {
+    "text": "barangay",
+    "startMs": 2300,
+    "endMs": 2812
+   },
+   {
+    "text": "hall",
+    "startMs": 2862,
+    "endMs": 3088
+   },
+   {
+    "text": "isn't",
+    "startMs": 3138,
+    "endMs": 3450
+   },
+   {
+    "text": "open",
+    "startMs": 3500,
+    "endMs": 3800
+   },
+   {
+    "text": "yet",
+    "startMs": 3850,
+    "endMs": 4088
+   },
+   {
+    "text": "but",
+    "startMs": 4375,
+    "endMs": 4475
+   },
+   {
+    "text": "the",
+    "startMs": 4500,
+    "endMs": 4588
+   },
+   {
+    "text": "line",
+    "startMs": 4625,
+    "endMs": 4888
+   },
+   {
+    "text": "already",
+    "startMs": 4938,
+    "endMs": 5375
+   },
+   {
+    "text": "is",
+    "startMs": 5400,
+    "endMs": 5738
+   }
+  ]
+ },
+ {
+  "id": "s02-pain",
+  "file": "voiceover/s02-pain.mp3",
+  "durationMs": 10688,
+  "words": [
+   {
+    "text": "One",
+    "startMs": 100,
+    "endMs": 350
+   },
+   {
+    "text": "clearance",
+    "startMs": 425,
+    "endMs": 925
+   },
+   {
+    "text": "can",
+    "startMs": 962,
+    "endMs": 1100
+   },
+   {
+    "text": "take",
+    "startMs": 1175,
+    "endMs": 1350
+   },
+   {
+    "text": "a",
+    "startMs": 1400,
+    "endMs": 1450
+   },
+   {
+    "text": "whole",
+    "startMs": 1475,
+    "endMs": 1738
+   },
+   {
+    "text": "morning",
+    "startMs": 1800,
+    "endMs": 2200
+   },
+   {
+    "text": "A",
+    "startMs": 3138,
+    "endMs": 3212
+   },
+   {
+    "text": "missing",
+    "startMs": 3262,
+    "endMs": 3588
+   },
+   {
+    "text": "paper",
+    "startMs": 3688,
+    "endMs": 3962
+   },
+   {
+    "text": "means",
+    "startMs": 4012,
+    "endMs": 4325
+   },
+   {
+    "text": "coming",
+    "startMs": 4375,
+    "endMs": 4662
+   },
+   {
+    "text": "back",
+    "startMs": 4725,
+    "endMs": 4925
+   },
+   {
+    "text": "tomorrow",
+    "startMs": 4975,
+    "endMs": 5438
+   },
+   {
+    "text": "And",
+    "startMs": 6375,
+    "endMs": 6525
+   },
+   {
+    "text": "behind",
+    "startMs": 6588,
+    "endMs": 6938
+   },
+   {
+    "text": "the",
+    "startMs": 6988,
+    "endMs": 7038
+   },
+   {
+    "text": "counter",
+    "startMs": 7138,
+    "endMs": 7588
+   },
+   {
+    "text": "staff",
+    "startMs": 7725,
+    "endMs": 8075
+   },
+   {
+    "text": "search",
+    "startMs": 8125,
+    "endMs": 8450
+   },
+   {
+    "text": "logbooks",
+    "startMs": 8500,
+    "endMs": 9025
+   },
+   {
+    "text": "just",
+    "startMs": 9125,
+    "endMs": 9288
+   },
+   {
+    "text": "to",
+    "startMs": 9312,
+    "endMs": 9412
+   },
+   {
+    "text": "find",
+    "startMs": 9438,
+    "endMs": 9750
+   },
+   {
+    "text": "one",
+    "startMs": 9762,
+    "endMs": 9962
+   },
+   {
+    "text": "record",
+    "startMs": 10025,
+    "endMs": 10438
+   }
+  ]
+ },
+ {
+  "id": "s03-turn",
+  "file": "voiceover/s03-turn.mp3",
+  "durationMs": 3300,
+  "words": [
+   {
+    "text": "So",
+    "startMs": 100,
+    "endMs": 300
+   },
+   {
+    "text": "we",
+    "startMs": 350,
+    "endMs": 462
+   },
+   {
+    "text": "asked",
+    "startMs": 550,
+    "endMs": 988
+   },
+   {
+    "text": "what",
+    "startMs": 1288,
+    "endMs": 1438
+   },
+   {
+    "text": "if",
+    "startMs": 1488,
+    "endMs": 1600
+   },
+   {
+    "text": "the",
+    "startMs": 1638,
+    "endMs": 1738
+   },
+   {
+    "text": "barangay",
+    "startMs": 1775,
+    "endMs": 2250
+   },
+   {
+    "text": "could",
+    "startMs": 2350,
+    "endMs": 2475
+   },
+   {
+    "text": "come",
+    "startMs": 2538,
+    "endMs": 2700
+   },
+   {
+    "text": "to",
+    "startMs": 2775,
+    "endMs": 2800
+   },
+   {
+    "text": "you",
+    "startMs": 2862,
+    "endMs": 3050
+   }
+  ]
+ },
+ {
+  "id": "s04-reveal",
+  "file": "voiceover/s04-reveal.mp3",
+  "durationMs": 4075,
+  "words": [
+   {
+    "text": "Meet",
+    "startMs": 100,
+    "endMs": 362
+   },
+   {
+    "text": "eKapitan",
+    "startMs": 450,
+    "endMs": 1112
+   },
+   {
+    "text": "Your",
+    "startMs": 2088,
+    "endMs": 2262
+   },
+   {
+    "text": "barangay",
+    "startMs": 2300,
+    "endMs": 2925
+   },
+   {
+    "text": "a",
+    "startMs": 3175,
+    "endMs": 3238
+   },
+   {
+    "text": "tap",
+    "startMs": 3312,
+    "endMs": 3538
+   },
+   {
+    "text": "away",
+    "startMs": 3550,
+    "endMs": 3825
+   }
+  ]
+ },
+ {
+  "id": "s05-services",
+  "file": "voiceover/s05-services.mp3",
+  "durationMs": 8000,
+  "words": [
+   {
+    "text": "Request",
+    "startMs": 100,
+    "endMs": 538
+   },
+   {
+    "text": "clearances",
+    "startMs": 625,
+    "endMs": 1275
+   },
+   {
+    "text": "and",
+    "startMs": 1338,
+    "endMs": 1438
+   },
+   {
+    "text": "certificates",
+    "startMs": 1475,
+    "endMs": 2325
+   },
+   {
+    "text": "report",
+    "startMs": 2700,
+    "endMs": 3062
+   },
+   {
+    "text": "a",
+    "startMs": 3088,
+    "endMs": 3112
+   },
+   {
+    "text": "concern",
+    "startMs": 3200,
+    "endMs": 3675
+   },
+   {
+    "text": "reserve",
+    "startMs": 4100,
+    "endMs": 4438
+   },
+   {
+    "text": "the",
+    "startMs": 4462,
+    "endMs": 4562
+   },
+   {
+    "text": "court",
+    "startMs": 4675,
+    "endMs": 4975
+   },
+   {
+    "text": "or",
+    "startMs": 5400,
+    "endMs": 5475
+   },
+   {
+    "text": "send",
+    "startMs": 5512,
+    "endMs": 5800
+   },
+   {
+    "text": "a",
+    "startMs": 5812,
+    "endMs": 5862
+   },
+   {
+    "text": "print",
+    "startMs": 5975,
+    "endMs": 6175
+   },
+   {
+    "text": "job",
+    "startMs": 6238,
+    "endMs": 6550
+   },
+   {
+    "text": "all",
+    "startMs": 6788,
+    "endMs": 6950
+   },
+   {
+    "text": "from",
+    "startMs": 6988,
+    "endMs": 7212
+   },
+   {
+    "text": "your",
+    "startMs": 7250,
+    "endMs": 7388
+   },
+   {
+    "text": "phone",
+    "startMs": 7400,
+    "endMs": 7750
+   }
+  ]
+ },
+ {
+  "id": "s06-track",
+  "file": "voiceover/s06-track.mp3",
+  "durationMs": 4462,
+  "words": [
+   {
+    "text": "Every",
+    "startMs": 100,
+    "endMs": 362
+   },
+   {
+    "text": "request",
+    "startMs": 425,
+    "endMs": 862
+   },
+   {
+    "text": "gets",
+    "startMs": 938,
+    "endMs": 1188
+   },
+   {
+    "text": "a",
+    "startMs": 1212,
+    "endMs": 1262
+   },
+   {
+    "text": "tracking",
+    "startMs": 1312,
+    "endMs": 1650
+   },
+   {
+    "text": "number",
+    "startMs": 1700,
+    "endMs": 2050
+   },
+   {
+    "text": "and",
+    "startMs": 2250,
+    "endMs": 2350
+   },
+   {
+    "text": "you're",
+    "startMs": 2388,
+    "endMs": 2488
+   },
+   {
+    "text": "notified",
+    "startMs": 2538,
+    "endMs": 3075
+   },
+   {
+    "text": "the",
+    "startMs": 3075,
+    "endMs": 3162
+   },
+   {
+    "text": "moment",
+    "startMs": 3212,
+    "endMs": 3638
+   },
+   {
+    "text": "it's",
+    "startMs": 3688,
+    "endMs": 3888
+   },
+   {
+    "text": "ready",
+    "startMs": 3925,
+    "endMs": 4212
+   }
+  ]
+ },
+ {
+  "id": "s07-ai",
+  "file": "voiceover/s07-ai.mp3",
+  "durationMs": 8925,
+  "words": [
+   {
+    "text": "Questions",
+    "startMs": 100,
+    "endMs": 800
+   },
+   {
+    "text": "Ask",
+    "startMs": 1750,
+    "endMs": 2025
+   },
+   {
+    "text": "Ka-Barangay",
+    "startMs": 2062,
+    "endMs": 2712
+   },
+   {
+    "text": "AI",
+    "startMs": 2775,
+    "endMs": 3138
+   },
+   {
+    "text": "in",
+    "startMs": 3512,
+    "endMs": 3650
+   },
+   {
+    "text": "English",
+    "startMs": 3712,
+    "endMs": 4175
+   },
+   {
+    "text": "or",
+    "startMs": 4275,
+    "endMs": 4375
+   },
+   {
+    "text": "Filipino",
+    "startMs": 4400,
+    "endMs": 4988
+   },
+   {
+    "text": "It",
+    "startMs": 5925,
+    "endMs": 6100
+   },
+   {
+    "text": "answers",
+    "startMs": 6150,
+    "endMs": 6625
+   },
+   {
+    "text": "from",
+    "startMs": 6662,
+    "endMs": 6838
+   },
+   {
+    "text": "your",
+    "startMs": 6875,
+    "endMs": 7025
+   },
+   {
+    "text": "barangay's",
+    "startMs": 7062,
+    "endMs": 7662
+   },
+   {
+    "text": "own",
+    "startMs": 7738,
+    "endMs": 7912
+   },
+   {
+    "text": "information",
+    "startMs": 7950,
+    "endMs": 8675
+   }
+  ]
+ },
+ {
+  "id": "s08-guest",
+  "file": "voiceover/s08-guest.mp3",
+  "durationMs": 5700,
+  "words": [
+   {
+    "text": "Guests",
+    "startMs": 100,
+    "endMs": 488
+   },
+   {
+    "text": "can",
+    "startMs": 538,
+    "endMs": 662
+   },
+   {
+    "text": "report",
+    "startMs": 712,
+    "endMs": 1050
+   },
+   {
+    "text": "concerns",
+    "startMs": 1112,
+    "endMs": 1600
+   },
+   {
+    "text": "too",
+    "startMs": 1625,
+    "endMs": 1838
+   },
+   {
+    "text": "and",
+    "startMs": 2225,
+    "endMs": 2362
+   },
+   {
+    "text": "any",
+    "startMs": 2400,
+    "endMs": 2612
+   },
+   {
+    "text": "printed",
+    "startMs": 2725,
+    "endMs": 3025
+   },
+   {
+    "text": "document",
+    "startMs": 3062,
+    "endMs": 3512
+   },
+   {
+    "text": "can",
+    "startMs": 3575,
+    "endMs": 3700
+   },
+   {
+    "text": "be",
+    "startMs": 3712,
+    "endMs": 3800
+   },
+   {
+    "text": "verified",
+    "startMs": 3850,
+    "endMs": 4425
+   },
+   {
+    "text": "with",
+    "startMs": 4462,
+    "endMs": 4588
+   },
+   {
+    "text": "a",
+    "startMs": 4612,
+    "endMs": 4638
+   },
+   {
+    "text": "QR",
+    "startMs": 4738,
+    "endMs": 5050
+   },
+   {
+    "text": "scan",
+    "startMs": 5088,
+    "endMs": 5450
+   }
+  ]
+ },
+ {
+  "id": "s09-staff",
+  "file": "voiceover/s09-staff.mp3",
+  "durationMs": 10200,
+  "words": [
+   {
+    "text": "For",
+    "startMs": 100,
+    "endMs": 300
+   },
+   {
+    "text": "staff",
+    "startMs": 338,
+    "endMs": 912
+   },
+   {
+    "text": "every",
+    "startMs": 1100,
+    "endMs": 1288
+   },
+   {
+    "text": "request",
+    "startMs": 1362,
+    "endMs": 1800
+   },
+   {
+    "text": "flows",
+    "startMs": 1812,
+    "endMs": 2188
+   },
+   {
+    "text": "into",
+    "startMs": 2275,
+    "endMs": 2475
+   },
+   {
+    "text": "one",
+    "startMs": 2525,
+    "endMs": 2750
+   },
+   {
+    "text": "live",
+    "startMs": 2800,
+    "endMs": 3050
+   },
+   {
+    "text": "dashboard",
+    "startMs": 3125,
+    "endMs": 3750
+   },
+   {
+    "text": "The",
+    "startMs": 4662,
+    "endMs": 4788
+   },
+   {
+    "text": "system",
+    "startMs": 4788,
+    "endMs": 5225
+   },
+   {
+    "text": "suggests",
+    "startMs": 5250,
+    "endMs": 5762
+   },
+   {
+    "text": "priorities",
+    "startMs": 5812,
+    "endMs": 6488
+   },
+   {
+    "text": "and",
+    "startMs": 6562,
+    "endMs": 6675
+   },
+   {
+    "text": "explains",
+    "startMs": 6688,
+    "endMs": 7238
+   },
+   {
+    "text": "why",
+    "startMs": 7275,
+    "endMs": 7488
+   },
+   {
+    "text": "but",
+    "startMs": 8000,
+    "endMs": 8100
+   },
+   {
+    "text": "people",
+    "startMs": 8112,
+    "endMs": 8450
+   },
+   {
+    "text": "always",
+    "startMs": 8525,
+    "endMs": 8888
+   },
+   {
+    "text": "make",
+    "startMs": 8950,
+    "endMs": 9112
+   },
+   {
+    "text": "the",
+    "startMs": 9150,
+    "endMs": 9238
+   },
+   {
+    "text": "final",
+    "startMs": 9250,
+    "endMs": 9612
+   },
+   {
+    "text": "call",
+    "startMs": 9700,
+    "endMs": 9950
+   }
+  ]
+ },
+ {
+  "id": "s10-trust",
+  "file": "voiceover/s10-trust.mp3",
+  "durationMs": 6375,
+  "words": [
+   {
+    "text": "Built",
+    "startMs": 100,
+    "endMs": 388
+   },
+   {
+    "text": "for",
+    "startMs": 400,
+    "endMs": 538
+   },
+   {
+    "text": "seniors",
+    "startMs": 588,
+    "endMs": 1088
+   },
+   {
+    "text": "with",
+    "startMs": 1150,
+    "endMs": 1275
+   },
+   {
+    "text": "large",
+    "startMs": 1300,
+    "endMs": 1638
+   },
+   {
+    "text": "text",
+    "startMs": 1738,
+    "endMs": 2100
+   },
+   {
+    "text": "in",
+    "startMs": 2312,
+    "endMs": 2412
+   },
+   {
+    "text": "two",
+    "startMs": 2475,
+    "endMs": 2600
+   },
+   {
+    "text": "languages",
+    "startMs": 2675,
+    "endMs": 3400
+   },
+   {
+    "text": "and",
+    "startMs": 3812,
+    "endMs": 3925
+   },
+   {
+    "text": "protected",
+    "startMs": 3962,
+    "endMs": 4475
+   },
+   {
+    "text": "under",
+    "startMs": 4538,
+    "endMs": 4775
+   },
+   {
+    "text": "the",
+    "startMs": 4812,
+    "endMs": 4912
+   },
+   {
+    "text": "Data",
+    "startMs": 4950,
+    "endMs": 5212
+   },
+   {
+    "text": "Privacy",
+    "startMs": 5312,
+    "endMs": 5775
+   },
+   {
+    "text": "Act",
+    "startMs": 5825,
+    "endMs": 6125
+   }
+  ]
+ },
+ {
+  "id": "s11-end",
+  "file": "voiceover/s11-end.mp3",
+  "durationMs": 8375,
+  "words": [
+   {
+    "text": "Less",
+    "startMs": 100,
+    "endMs": 400
+   },
+   {
+    "text": "paper",
+    "startMs": 438,
+    "endMs": 825
+   },
+   {
+    "text": "Shorter",
+    "startMs": 1775,
+    "endMs": 2212
+   },
+   {
+    "text": "lines",
+    "startMs": 2275,
+    "endMs": 2812
+   },
+   {
+    "text": "Better",
+    "startMs": 3688,
+    "endMs": 3962
+   },
+   {
+    "text": "service",
+    "startMs": 4050,
+    "endMs": 4575
+   },
+   {
+    "text": "eKapitan",
+    "startMs": 5488,
+    "endMs": 6188
+   },
+   {
+    "text": "your",
+    "startMs": 6450,
+    "endMs": 6575
+   },
+   {
+    "text": "barangay",
+    "startMs": 6612,
+    "endMs": 7200
+   },
+   {
+    "text": "a",
+    "startMs": 7462,
+    "endMs": 7512
+   },
+   {
+    "text": "tap",
+    "startMs": 7588,
+    "endMs": 7825
+   },
+   {
+    "text": "away",
+    "startMs": 7850,
+    "endMs": 8125
+   }
+  ]
+ }
+]

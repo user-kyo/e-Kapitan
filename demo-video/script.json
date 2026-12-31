@@ -1,0 +1,66 @@
+[
+  {
+    "id": "ch01-intro",
+    "chapter": "01",
+    "title": "Introduction & Platform Overview",
+    "viewport": "desktop",
+    "badge": "Barangay Sto. Angel • San Pablo City, Laguna",
+    "text": "Good day. This is a full scenario-driven demonstration of eKapitan, a web-based barangay information management and decision-support system developed for Barangay Sto. Angel, San Pablo City, Laguna. Designed to replace paper logbooks and long walk-in queues, eKapitan unifies resident services, staff operations, and data-driven governance in one platform. On the landing page, visitors can switch between English and Filipino, install the app as a Progressive Web App, sign in to their account, or continue immediately as a guest."
+  },
+  {
+    "id": "ch02-guest-ai",
+    "chapter": "02",
+    "title": "Guest Mode & Ka-Barangay AI",
+    "viewport": "mobile",
+    "badge": "Zero-Login Public Access • Live Gemini + TF-IDF",
+    "text": "Because Barangay Sto. Angel also serves visitors and non-residents, eKapitan provides a restricted Guest Mode that never exposes private resident records. From a mobile browser, a guest can read public announcements, view the barangay officials directory with consented public fields only, track any request by its reference number, or report a concern marked as unverified. Guests and residents can also consult Ask Kap, our Ka-Barangay AI assistant. Powered by TF-IDF retrieval and Gemini with automatic PII masking, Ask Kap answers strictly from the barangay's own configured knowledge base, services, and announcements."
+  },
+  {
+    "id": "ch03-resident-services",
+    "chapter": "03",
+    "title": "Resident Portal: Accessibility & Document Request",
+    "viewport": "mobile",
+    "badge": "Senior-Friendly WCAG 2.1 AA • End-to-End Request",
+    "text": "Now let us follow a verified resident signing in on a mobile phone. Because eKapitan is designed for senior citizens on budget Android devices, residents can enable Large Text mode, switch to Dark Mode, or toggle between English and Filipino at any time, with touch targets meeting WCAG 2.1 AA standards. From the Services Hub, the resident opens the Document Request Wizard to request a Barangay Clearance, completes the required details, and submits. Fees continue to follow the barangay's manual hall payment procedure. Immediately, the request appears in My Requests with a live reference number and status tracker. From the same hub, residents can also send free print jobs, reserve the covered court, and schedule barangay hall visits."
+  },
+  {
+    "id": "ch04-incident-screening",
+    "chapter": "04",
+    "title": "Incident Reporting & Live AI Urgency Screening",
+    "viewport": "mobile",
+    "badge": "Real-Time Keyword + Gemini Screening • PII Masked",
+    "text": "Next, the resident files a community concern under Complaints and Incident Reports. As the report is submitted, eKapitan runs real-time emergency keyword detection alongside server-side Gemini urgency and category screening, masking mobile numbers and email addresses before any AI call is made. If the AI service is ever unavailable, the rule-based screening layer automatically takes over so urgent reports are never missed."
+  },
+  {
+    "id": "ch05-admin-operations",
+    "chapter": "05",
+    "title": "Admin Operations & Real-Time Advisory Queues",
+    "viewport": "desktop",
+    "badge": "Supabase Realtime • Explainable Priority Scoring",
+    "text": "Switching to the Barangay Staff and Admin portal on desktop, the Overview dashboard surfaces live metrics, pending items, and real-time notifications powered by Supabase. In Document Requests, the clearance just submitted by the resident appears immediately in a prioritized queue. Every priority score is explainable, showing staff why an item is ranked higher, and staff retain full authority to review requirements, approve, and release the certificate. In Complaints, the AI-screened incident displays its suggested urgency, category, and recommended committee official, including substitute handling when an official is unavailable. All automation remains strictly advisory until confirmed by staff. Dedicated queues also organize Printing, Court Bookings, and Hall Visits in one desk."
+  },
+  {
+    "id": "ch06-registry-intelligence",
+    "chapter": "06",
+    "title": "Resident Registry, Forecasting & Decision Support",
+    "viewport": "desktop",
+    "badge": "Jaro-Winkler Duplicates • 30-Day Demand Forecast",
+    "text": "Beyond daily requests, eKapitan centralizes barangay records and planning. The Resident and Household Registry includes Jaro-Winkler similarity matching to flag potential duplicate records for human review—never auto-merging or auto-deleting data. Staff also verify new resident sign-ups under Accounts, match qualified households to assistance initiatives under Programs, and maintain Ask Kap's responses under Chatbot Knowledge. For local officials, the Trends module provides historical volume analytics and 30-day demand forecasting as a planning aid for staffing and community programs, while the Reports module exports printable HTML and CSV summaries."
+  },
+  {
+    "id": "ch07-verification-security",
+    "chapter": "07",
+    "title": "QR Record Verification, Audit Trail & RBAC",
+    "viewport": "desktop",
+    "badge": "SHA-256 Record Matching • RA 10173 Compliance",
+    "text": "Every approved certificate is stamped with a SHA-256 hash and a scannable QR code. External offices or residents can open the verification page or scan the QR code to confirm that the printed document matches the barangay's official database record. To align with the Data Privacy Act of 2012, every sensitive action and resident-record access is written to a non-editable Audit Log. Finally, Super Admins manage staff accounts under Users and Permissions, generating single-use invite links and assigning granular role-based access areas per staff member."
+  },
+  {
+    "id": "ch08-closing",
+    "chapter": "08",
+    "title": "Progress Summary & Pre-Launch Roadmap",
+    "viewport": "desktop",
+    "badge": "Thesis Milestone Update • Next Steps",
+    "text": "To summarize, eKapitan now delivers an end-to-end working platform across Guest, Resident, Staff, Admin, and Super Admin workflows, backed by live Supabase persistence, real-time updates, and explainable advisory AI. The remaining items before full barangay pilot deployment are configuring production SMS and email delivery keys, adding CAPTCHA protection on public forms, and inserting the finalized official details and seals for Barangay Sto. Angel. Thank you for reviewing this progress update."
+  }
+]

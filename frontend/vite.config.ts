@@ -13,11 +13,14 @@ import {defineConfig, loadEnv, type Plugin} from 'vite';
  */
 const STARTUP_FILES = /components\/(layout\/residentNav|resident\/useResidentActivity|resident\/kit|resident\/GuidedTour|resident\/AccountNotReady|resident\/hallVisits|admin\/accountsStore|admin\/adminNav|admin\/adminNotices|public\/publicNav|guest\/access)\./;
 const AREA_CHUNKS: [RegExp, string][] = [
+  [/components\/auth\/StaffJoinPage\./, 'area-staff-join'],
   [/components\/(resident|guest)\//, 'area-resident'],
   [/components\/admin\//, 'area-admin'],
   [/components\/official\//, 'area-shared'],
   [/components\/shared\/OfficialDocumentTemplate\./, 'certificate'],
   [/components\/shared\//, 'area-shared'],
+  [/i18n\/fil\//, 'i18n-fil'],
+  [/data\/mockData\./, 'data-mock'],
 ];
 
 const manualChunks = (rawId: string) => {

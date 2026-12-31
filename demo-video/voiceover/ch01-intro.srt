@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:06,220
+Good day. This is a full scenario driven demonstration of Ecapitin, a web-based
+
+2
+00:00:06,220 --> 00:00:10,920
+borongly information management and decision support system developed for borongly
+
+3
+00:00:10,920 --> 00:00:18,780
+STO. Angel, San Pablo City, Laguna. Designed to replace paper logbooks and long walk
+
+4
+00:00:18,780 --> 00:00:25,320
+in queues, Ecapitin unifies resident services, staff operations, and data-driven governance
+
+5
+00:00:25,320 --> 00:00:31,600
+in one platform. On the landing page, visitors can switch between English and Filipino,
+
+6
+00:00:32,280 --> 00:00:37,620
+install the app as a progressive web app, sign into their account, or continue immediately
+
+7
+00:00:37,620 --> 00:00:38,440
+as a guest.

@@ -1,0 +1,13 @@
+[
+ {"id": "s01-hook", "text": "Seven in the morning. The barangay hall isn't open yet... but the line already is."},
+ {"id": "s02-pain", "text": "One clearance can take a whole morning. A missing paper means coming back tomorrow. And behind the counter, staff search logbooks just to find one record."},
+ {"id": "s03-turn", "text": "So we asked: what if the barangay could come to you?"},
+ {"id": "s04-reveal", "text": "Meet eKapitan. Your barangay, a tap away."},
+ {"id": "s05-services", "text": "Request clearances and certificates, report a concern, reserve the court, or send a print job, all from your phone."},
+ {"id": "s06-track", "text": "Every request gets a tracking number, and you're notified the moment it's ready."},
+ {"id": "s07-ai", "text": "Questions? Ask Ka-Barangay AI, in English or Filipino. It answers from your barangay's own information."},
+ {"id": "s08-guest", "text": "Guests can report concerns too, and any printed document can be verified with a QR scan."},
+ {"id": "s09-staff", "text": "For staff, every request flows into one live dashboard. The system suggests priorities and explains why, but people always make the final call."},
+ {"id": "s10-trust", "text": "Built for seniors with large text, in two languages, and protected under the Data Privacy Act."},
+ {"id": "s11-end", "text": "Less paper. Shorter lines. Better service. eKapitan: your barangay, a tap away."}
+]

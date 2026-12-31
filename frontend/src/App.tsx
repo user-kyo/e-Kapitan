@@ -18,7 +18,7 @@ function LeavingInert({ children }: { children: ReactNode }) {
 }
 import { BarangayProvider, useBarangay } from './context/BarangayContext';
 import { PreferencesProvider } from './context/PreferencesContext';
-// Loaded at startup: data, login, the two shells and app chrome.
+// Loaded at startup: data, shells, and app chrome.
 import { AppShell } from './components/layout/AppShell';
 import { GUEST_ALIAS, LOCKED_FOR_GUESTS } from './components/guest/access';
 import { AccountNotReady, NEEDS_VERIFIED_ACCOUNT, useAccountNotReady } from './components/resident/AccountNotReady';
@@ -28,7 +28,6 @@ import { OfflineBanner } from './components/layout/OfflineBanner';
 import { PageSkeleton, skeletonFor } from './components/layout/PageSkeleton';
 import { LandingPage } from './components/auth/LandingPage';
 import { LogoMark } from './components/ui/Logo';
-import { StaffJoinPage } from './components/auth/StaffJoinPage';
 import { joinCodeFromAddress } from './lib/db/personnel';
 import { linkFromAddress } from './lib/docHash';
 import { usingSupabase } from './lib/supabase';
@@ -52,6 +51,9 @@ import { useAdminNotifications } from './components/admin/adminNotices';
 const lazyNamed = <M extends Record<K, React.ComponentType<any>>, K extends keyof M>(load: () => Promise<M>, name: K) =>
   lazy(() => load().then(m => ({ default: m[name] })));
 
+
+// Staff invite page (only loaded when visiting an invite link)
+const StaffJoinPage = lazyNamed(() => import('./components/auth/StaffJoinPage'), 'StaffJoinPage');
 
 // Shared by several roles
 /** Developer page: only built by `npm run dev`; the real app doesn't include it. */
@@ -555,7 +557,13 @@ const MainAppWrapper: React.FC = () => {
     setActiveTab('qr_verify');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scanned, restoringSession]);
-  if (usingSupabase && joinCode) return <StaffJoinPage code={joinCode} />;
+  if (usingSupabase && joinCode) {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-canvas grid place-items-center"><LogoMark size={48} animate /></div>}>
+        <StaffJoinPage code={joinCode} />
+      </Suspense>
+    );
+  }
 
   // After a refresh, wait for the saved sign-in instead of flashing the welcome page.
   if (restoringSession && !isAuthenticated) {

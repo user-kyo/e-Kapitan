@@ -7,6 +7,7 @@
     "dev:frontend": "npm --prefix frontend run dev",
     "dev:backend": "npm --prefix backend run dev",
     "typecheck": "npm --prefix frontend run typecheck && npm --prefix backend run typecheck",
+    "test": "npm --prefix frontend test && npm --prefix backend test",
     "build": "npm --prefix frontend run build && npm --prefix backend run build",
     "start": "npm --prefix backend start"
   }

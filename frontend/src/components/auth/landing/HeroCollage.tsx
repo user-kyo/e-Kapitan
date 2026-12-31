@@ -92,9 +92,7 @@ type Tone = 'navy' | 'ready' | 'quiet';
  * here, keyed on the English, so switching language doesn't replay this swap on top of the page's own
  * language animation.
  */
-const SwapPill: React.FC<{ tone?: Tone; children: string }> = ({ tone, children }) => {
-  const t = useT();
-  return (
+const SwapPill: React.FC<{ tone?: Tone; children: string }> = ({ tone, children }) => (
   <AnimatePresence mode="popLayout" initial={false}>
     <motion.span
       key={children}
@@ -107,8 +105,7 @@ const SwapPill: React.FC<{ tone?: Tone; children: string }> = ({ tone, children 
       <Pill tone={tone}><SteadyText text={children} align="start" /></Pill>
     </motion.span>
   </AnimatePresence>
-  );
-};
+);
 
 /** Grows open from nothing (and shrinks back), so the card's height follows smoothly. */
 const Grow: React.FC<{ show: boolean; children: React.ReactNode; className?: string }> = ({ show, children, className }) => (

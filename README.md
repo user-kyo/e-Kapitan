@@ -1,8 +1,8 @@
 # eKapitan
 
-**Your barangay, a tap away.** eKapitan is a web platform that lets residents request barangay documents, report concerns, book the court and send print jobs from their phone, and gives barangay staff one place to process it all.
+**Your barangay, a tap away.** eKapitan is a web platform that lets residents request barangay documents, report concerns, book the court, schedule hall visits, and send free print jobs from their phone, while giving barangay staff one place to process requests, verify residents, and track community trends.
 
-It is a thesis project (Laguna College, San Pablo City) built for a single-barangay pilot in **Barangay Sto. Angel, San Pablo City, Laguna**. The current build is a **working prototype**: the full interface runs in the browser on sample data, and the backend is used only for the AI assistant.
+It is a BSCS thesis system (Laguna College, San Pablo City) built for a single-barangay pilot in **Barangay Sto. Angel, San Pablo City, Laguna**. When configured with Supabase credentials, all accounts, records, uploads, and live updates persist in PostgreSQL; without credentials, the app falls back to an in-memory demo mode for local previews.
 
 > New to the project? Read [`docs/PRODUCT.md`](docs/PRODUCT.md) (who it's for and the product rules), then [`docs/DESIGN.md`](docs/DESIGN.md) before touching any screen.
 
@@ -12,13 +12,15 @@ It is a thesis project (Laguna College, San Pablo City) built for a single-baran
 
 | Who | What they can do |
 |---|---|
-| **Everyone** (landing page) | Learn what eKapitan does, sign in, sign up, or continue as a guest. |
-| **Guests** (no account) | The resident app with fewer features: report a concern and track it, track any request by its number, read announcements, see the barangay officials, verify a printed barangay document, ask Ka-Barangay AI. Resident-only services ask them to sign up. |
-| **Residents** | Request documents (clearance, residency, indigency, …), file complaints and reports, send print jobs (free), reserve the court, follow every request in one list, get notifications, manage their profile. |
-| **Admins** | Overview dashboard and notifications, process document requests, complaints, printing and court bookings, manage residents and officials, publish announcements, edit services and the chatbot, see reports and audit logs. Each admin has My account, Settings (display, accessibility, guided tour) and Sign out in the sidebar. |
-| **Super admins** | Everything admins do, plus **Users & permissions**: add staff accounts, set each person's role (super admin, admin, records, front desk, …) and which areas they can use. |
+| **Everyone** (landing page) | Learn what eKapitan does, switch between English and Filipino, sign in, sign up, install as a PWA, or continue as a guest. |
+| **Guests** (no account) | Report a concern and track it, track any request by its reference number (or `/track/<ref>`), read announcements, view barangay officials, verify a printed document via QR code/camera scanner or verification code (`/verify/<code>`), and ask **Kap** (Ka-Barangay AI). |
+| **Residents** | Request documents (clearance, residency, indigency, business clearance, first-time jobseeker, good moral), file complaints/incidents (with live emergency detection), send free print jobs, reserve the covered court, book hall visits, follow every request in one tracker, receive notifications, and manage profile/security/display settings. |
+| **Admins** | Overview dashboard with insights and notifications, prioritized document request queue, AI-screened complaint inbox with suggested official assignment & substitutes, printing/court/hall-visit queues, resident & household registry with Jaro-Winkler duplicate detection & merge, account verification review, eligibility program matching, trends & 30-day demand forecasting, officials/services/announcements/chatbot management, printable CSV/HTML reports, and audit logs. |
+| **Super admins** | Everything admins do, plus **Users & permissions**: add staff accounts, generate single-use invite links, and set granular access areas per staff member. |
 
-Built for senior citizens on budget Android phones: 16px body text, a **Large text** switch that scales the whole app, touch targets of at least 44px, and colors chosen for WCAG 2.1 AA contrast.
+Built for senior citizens on budget Android phones: 16px body text, a **Large text** switch and **Dark mode**, bilingual **English / Filipino** UI, touch targets of at least 44px, WCAG 2.1 AA contrast, offline status banner, and PWA installability.
+
+---
 
 ## Quick start
 
@@ -30,141 +32,160 @@ cd e-Kapitan
 npm run install:all
 ```
 
-Then start the two servers, each in its own terminal:
+Start the backend and frontend in separate terminals:
 
 ```bash
 npm run dev:backend     # API on http://localhost:3000
 npm run dev:frontend    # app on http://localhost:5173
 ```
 
-Open **http://localhost:5173**. The frontend forwards every `/api` request to the backend, so keep both running.
+Open **http://localhost:5173**. Vite proxies `/api` requests to the backend, so keep both running.
 
-### Ka-Barangay AI (optional)
+### 1. Supabase (database, auth & storage)
 
-Ask Kap works without any setup: it answers from the barangay's own services and the staff's Chatbot Knowledge answers (read from Supabase). To get Gemini answers instead, get a free key at [aistudio.google.com](https://aistudio.google.com) (**Get API key → Create API key**), then create `backend/.env` from the example and add it:
+Create `frontend/.env.local` from `frontend/.env.example`:
 
 ```bash
-cp backend/.env.example backend/.env    # on Windows PowerShell: Copy-Item backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env.local
+```
+
+Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`, then run [`supabase/schema.sql`](supabase/schema.sql) in the Supabase SQL Editor. Full setup and super-admin bootstrapping instructions are in [`supabase/DATABASE_FIXES.md`](supabase/DATABASE_FIXES.md).
+
+Without these keys, the app runs in **demo mode** (sample data in browser memory, guest mode only; during `npm run dev`, use **Account → Developer** to switch roles for testing).
+
+### 2. Ka-Barangay AI & Report Screening (optional Gemini key)
+
+Ask Kap works even without a Gemini key by answering from Supabase services, announcements, officials, and staff Chatbot Knowledge via TF-IDF retrieval (`backend/retrieval.ts`). To enable Gemini responses and AI report urgency screening, get a free key at [aistudio.google.com](https://aistudio.google.com) and create `backend/.env`:
+
+```bash
+cp backend/.env.example backend/.env    # PowerShell: Copy-Item backend/.env.example backend/.env
 ```
 
 ```env
 GEMINI_API_KEY="your-key-here"
 ```
 
-Restart the backend after changing `.env`.
+**Keep secrets out of git:** never commit `.env` or `.env.local` files. In production hosting, set environment variables in the host's dashboard. Optional backend variables (`GEMINI_MODELS`, `ASK_LIMIT_PER_MINUTE`, `SCREEN_LIMIT_PER_MINUTE`, `TRUST_PROXY`, `CORS_ORIGINS`, `PORT`) are documented in [`backend/.env.example`](backend/.env.example).
 
-**Keep the key secret:**
-- **Never commit or push it**, not even to a private repo. Bots scan GitHub for keys, and Google may disable a key it finds there. The file must be named exactly `.env`: git ignores that name, but not names like `geminiapi.env`.
-- **Each groupmate makes their own free key.** That way each person has their own usage limit. If you must share one, send it in a private message, not a group chat.
-- **When hosting,** put the key in the host's environment-variable settings, not in a file.
-
-If Gemini is busy, Kap tries the next model in `GEMINI_MODELS` (see `backend/server.ts`), then falls back to the staff answers.
-
-Ask Kap allows 12 questions per minute from one address (`ASK_LIMIT_PER_MINUTE` in `backend/.env`). If the backend runs behind a proxy or host load balancer, also set `TRUST_PROXY=1` so the limit counts each visitor, not the proxy.
-
-## Accounts
-
-All accounts live in the database (Supabase). There are no built-in or seed accounts: residents sign up and staff verify them, and staff are added under **Users & permissions**. Setting up the database and the first super admin is covered in [`supabase/DATABASE_FIXES.md`](supabase/DATABASE_FIXES.md).
-
-### Without database keys (demo mode)
-
-If `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` are missing from `frontend/.env.local`, the app runs on made-up sample data and **nobody can sign in or sign up**: the forms say sign-in isn't set up, and only **Continue as guest** works. A production build without the keys also logs an error in the browser console so whoever deployed it notices.
-
-While building the app (`npm run dev`), open **Account → Developer** (staff: **You → Developer** in the sidebar) and use **Who you are** to look around as a resident or staff member. That page isn't part of the real app.
-
-In sample-data mode, everything you create (requests, reports, bookings) lives in browser memory and **resets when you reload the page**.
+---
 
 ## Scripts
 
-Run these from the project root.
+Run these from the project root:
 
 | Command | What it does |
 |---|---|
 | `npm run install:all` | Installs frontend and backend packages. |
-| `npm run dev:frontend` | Starts the app with hot reload on port 5173. |
-| `npm run dev:backend` | Starts the API on port 3000. |
-| `npm run typecheck` | Type-checks the frontend. Should report 0 errors. |
-| `npm run build` | Production build of the frontend (`frontend/dist`) and backend (`backend/dist`). |
-| `npm start` | Runs the built backend, which also serves the built app. Run `npm run build` first. |
+| `npm run dev:frontend` | Starts the Vite dev server with hot reload on port 5173. |
+| `npm run dev:backend` | Starts the Express API with `tsx` on port 3000. |
+| `npm run typecheck` | Type-checks both frontend and backend (`tsc --noEmit`). |
+| `npm test` | Runs all frontend and backend Vitest suites. |
+| `npm run build` | Builds `frontend/dist` (Vite) and `backend/dist` (esbuild). |
+| `npm start` | Runs the built backend, which also serves `frontend/dist`. Run `npm run build` first. |
 
-### Run the production build
+### Production build
 
 ```bash
 npm run build
 npm start               # app and API together on http://localhost:3000
 ```
 
-One server serves everything: the app, its files (cached for a year, since their names change on every build) and the `/api` routes. Set `PORT` to use another port; hosts such as Cloud Run set it for you. To try only the built frontend, use `npm --prefix frontend run preview` (http://localhost:4173).
+One Node process serves the built SPA (immutable caching on `/assets/*`, `no-cache` on root shell/SW files) and all `/api/*` routes.
+
+---
 
 ## Tech stack
 
-| Part | Uses |
+| Layer | Technologies |
 |---|---|
-| Frontend | React 19, TypeScript, Vite 6, Tailwind CSS v4, lucide-react icons, Motion (animations) |
-| Backend | Node.js, Express, Google Gen AI SDK (Gemini), dotenv |
-| Design | Custom design system (tokens in `frontend/src/index.css`, primitives in `components/ui`), Inter + Poppins |
+| **Frontend** | React 19, TypeScript, Vite 6, Tailwind CSS v4, Motion, lucide-react, `qrcode` |
+| **Backend** | Node.js, Express 4, `@google/genai` (Gemini), dotenv, esbuild |
+| **Database** | Supabase (PostgreSQL, Auth, Storage, Realtime, Row-Level Security, SQL RPCs/triggers) |
+| **Testing** | Vitest, Testing Library, jsdom |
+| **Design** | Custom token-based design system (`frontend/src/index.css`, `components/ui`), Inter + Poppins |
 
-## How it's put together
+---
 
-- **One app, three accounts plus guests.** `App.tsx` picks a layout for the signed-in role: `ResidentShell` for residents and guests (guests get fewer features), `AppShell` for admins and super admins (super admins also see Users & permissions). Navigation is by tab state, not URLs, so the address bar doesn't change between screens.
-- **State lives in the browser.** `context/BarangayContext.tsx` holds all records and actions, seeded from `data/mockData.ts`. There is no database yet.
-- **The backend is small.** `backend/server.ts` serves `/api/health` and `/api/ai-assistant` (Gemini with a built-in fallback). Once built, the same server also serves the app.
-- **Screens load on demand.** Each area (resident and guest, admin, shared) is its own download, so a guest on a phone never downloads admin code.
+## Architecture overview
+
+- **Role-based shells & code splitting:** `App.tsx` renders `ResidentShell` for guests/residents and lazy-loads `AppShell` for admins/super admins, `LandingPage`/`AuthDialog` for unauthenticated visitors, and every screen chunk on demand (`vite.config.ts`) so residents on mobile never download admin or landing code.
+- **Data & live sync:** `context/BarangayContext.tsx` coordinates state with `frontend/src/lib/db/*` (Supabase queries, private storage uploads, Realtime subscriptions, and offline-safe optimistic updates with rollback).
+- **Document verification:** Issued documents are hashed with SHA-256 (`lib/docHash.ts` + SQL trigger) and printed with a scannable QR code (`?verify=CODE&h=HASH`). Residents and third parties can verify documents using their phone camera or the in-app QR scanner.
+- **Backend API (`backend/server.ts`):**
+  - `POST /api/ai-assistant` — TF-IDF retrieval (`backend/retrieval.ts`) + PII masking (`backend/mask.ts`) + Gemini with automatic model failover and local KB fallback.
+  - `POST /api/screen-report` — Keyword + Gemini urgency/category screening (`backend/screening.ts`) with PII masking.
+  - `GET /api/health` — Readiness check reporting server status and Supabase knowledge availability.
+  - Baseline security headers, optional `CORS_ORIGINS` allowlist, bounded per-IP rate limiting, and JSON error handling.
+
+---
 
 ## Project structure
 
 ```
 e-Kapitan/
-├── docs/                     Product brief, design system, open questions, thesis context, demo script
+├── docs/                       Product brief, design system, open questions, thesis context
+├── supabase/
+│   ├── schema.sql              Full idempotent PostgreSQL schema (tables, RLS, triggers, RPCs, indexes)
+│   ├── migrations/             Incremental SQL migrations (002–017)
+│   ├── seed/                   Demo public data & resident seed SQL
+│   └── DATABASE_FIXES.md       Supabase setup, RLS notes, and first super-admin guide
 ├── frontend/
-│   ├── public/               favicon.svg (the eKapitan mark; same shape as ui/Logo.tsx)
+│   ├── public/                 PWA manifest, icons, OG image, service worker (sw.js)
 │   ├── src/
-│   │   ├── App.tsx           Role → layout, tab → screen, lazy-loaded screens
-│   │   ├── config/           barangay.ts: barangay name, city, province (change them only here)
-│   │   ├── context/          BarangayContext: app state and actions
-│   │   ├── data/             mockData.ts (sample records), reference.ts (puroks, concern types)
-│   │   ├── types.ts          Shared data types
-│   │   ├── index.css         Design tokens, motion curves, mobile base styles
+│   │   ├── App.tsx             Role → shell, deep links, tab routing, lazy-loaded screens
+│   │   ├── config/             barangay.ts (barangay/city/province/phone/emergency), brand.ts
+│   │   ├── context/            BarangayContext.tsx, PreferencesContext.tsx
+│   │   ├── data/               reference.ts (puroks, categories), mockData.ts, devData.ts
+│   │   ├── i18n/               Bilingual EN/FIL translator and Filipino dictionaries (fil/*.ts)
+│   │   ├── lib/                Supabase client, db/* modules, docHash, duplicates, eligibility, priority, screening, assignment, trends
 │   │   └── components/
-│   │       ├── ui/           Design-system primitives: Button, Card, Field, DataTable, Calendar, …
-│   │       ├── layout/       AppShell, ResidentShell, toasts, page skeletons
-│   │       ├── auth/         Landing page and the Sign in / Sign up dialog
-│   │       ├── guest/        Guest mode: Home, Track, Account, "Sign up to …" pages, access rules
-│   │       ├── legal/        Privacy Policy, Terms and Conditions, Data Privacy Notice
-│   │       ├── resident/     Resident portal screens
-│   │       ├── admin/        Admin portal screens
-│   │       ├── shared/       Used by several roles: Officials, Ka-Barangay AI, Verify, certificate
-│   │       └── official/     Announcements page (residents and guests)
-│   └── vite.config.ts        Dev proxy to the backend, code-splitting groups
+│   │       ├── ui/             Design-system primitives (Button, Card, Field, DataTable, Calendar, …)
+│   │       ├── layout/         AppShell, ResidentShell, ErrorBoundary, OfflineBanner, skeletons, toasts
+│   │       ├── auth/           LandingPage, AuthDialog, StaffJoinPage, HeroCollage
+│   │       ├── guest/          GuestHome, GuestTrack, GuestAccount, LockedView
+│   │       ├── legal/          Privacy Policy, Terms, Data Privacy Notice
+│   │       ├── resident/       Resident portal screens
+│   │       ├── admin/          Admin portal screens & report builder
+│   │       ├── shared/         OfficialsDirectory, KaBarangayAI, DocumentVerification, OfficialDocumentTemplate
+│   │       └── official/       Public announcements viewer
+│   └── vite.config.ts          Dev proxy & route/area manualChunks
 ├── backend/
-│   ├── server.ts             Express API and AI knowledge base
-│   └── .env.example          Copy to .env for the Gemini key
-└── package.json              Root scripts for both apps
+│   ├── server.ts               Express API, security headers, rate limiting, static SPA host
+│   ├── knowledge.ts            Supabase knowledge loader, prompt builder, local fallback
+│   ├── retrieval.ts            TF-IDF Taglish/English document retrieval
+│   ├── screening.ts            Incident report urgency/category screening
+│   ├── mask.ts                 PII masking (mobile numbers & emails) before AI calls
+│   └── .env.example            Backend environment variable template
+└── package.json                Root scripts for frontend + backend
 ```
 
-## Working on it
+---
 
-- **Design first.** Every screen follows [`docs/DESIGN.md`](docs/DESIGN.md): use the token classes (`bg-navy`, `text-muted`, …) and the primitives in `components/ui`. Don't add colors, fonts or one-off components.
-- **Adding a screen:** build it in the right `components/<area>/` folder, then register it in `App.tsx` with `lazyNamed(() => import('./components/<area>/<File>'), '<Export>')`, not a normal import, and add a `case` for its tab id. Startup files (shells, nav configs, context) stay as normal imports.
-- **Barangay details** (name, city, province) live only in `frontend/src/config/barangay.ts`. Puroks and concern types are in `frontend/src/data/reference.ts`.
-- **Before a pull request:** run `npm run typecheck` and `npm --prefix frontend run build`, and check your screen at phone width (390px). One screen or feature per branch; pull requests go into `main`.
-- **Unsure or waiting on the barangay?** Add it to [`docs/REDESIGN_NOTES.md`](docs/REDESIGN_NOTES.md).
+## Working on the codebase
 
-## Known issues
+- **Design first:** Follow [`docs/DESIGN.md`](docs/DESIGN.md) — use semantic token classes (`bg-navy`, `text-ink`, `text-muted`, …) and primitives from `components/ui`. Avoid raw hex values, gradients, or one-off components.
+- **Adding a screen:** Place it in `frontend/src/components/<area>/`, register it in `App.tsx` with `lazyNamed(...)`, and add its tab `case`.
+- **Barangay constants:** Keep barangay name, city, province, phone, and emergency number in `frontend/src/config/barangay.ts`, and puroks/categories in `frontend/src/data/reference.ts`.
+- **Before opening a PR:** Run `npm run typecheck`, `npm test`, and `npm run build`, and verify mobile layout at 390px width.
 
-- **Ask Kap's demo answers still mention an old hotline, (02) 8642-1111.** Kap knows the document services, office hours, the staff's Chatbot Knowledge answers, and how to use the app's court booking, reporting, tracking, printing, hall visits and document check (`APP_GUIDES` in `backend/knowledge.ts`). Update those guides if the screens change.
-- **Some sample data still says "Barangay 4A"** (older mock records, verification codes `VER-B4A-…`, legacy screens).
-- **The database is only partly connected.** With the Supabase keys in `frontend/.env.local`, sign-in, sign-up, account checks, resident records, requests (documents, reports, printing, court, hall visits) and public information use Supabase. File uploads go to a private storage bucket. Staff accounts and the audit log are saved too; only the queue (not used by any screen) is still demo data. Without the keys, the whole app runs on demo data. SMS notifications are not built.
-- **[`docs/presentation-guide.md`](docs/presentation-guide.md) describes the old "Role Switcher"**, which no longer exists. Sign in with real accounts, or use Account → Developer → Who you are while building the app.
+---
 
-The full list of open questions is in [`docs/REDESIGN_NOTES.md`](docs/REDESIGN_NOTES.md).
+## Remaining items before production launch
+
+1. **External credentials & auth hardening:** Connect SMS/Email delivery provider keys (e.g., Semaphore/Resend), add CAPTCHA (Cloudflare Turnstile or hCaptcha) to public signup/report forms, and enable Supabase **Confirm email**.
+2. **Barangay Sto. Angel official data:** Fill in the confirmed barangay hall phone/hotline in `frontend/src/config/barangay.ts`, official purok names in `frontend/src/data/reference.ts`, official barangay & city seals, DPO contact details, and confirmed fees/hours/court slots.
+
+See [`docs/REDESIGN_NOTES.md`](docs/REDESIGN_NOTES.md) for the full list of open barangay confirmations.
+
+---
 
 ## Documentation
 
 | Document | Read it for |
 |---|---|
 | [`docs/PRODUCT.md`](docs/PRODUCT.md) | Users, purpose, product rules |
-| [`docs/DESIGN.md`](docs/DESIGN.md) | Design system: tokens, components, layouts, motion, accessibility, redesign status |
-| [`docs/REDESIGN_NOTES.md`](docs/REDESIGN_NOTES.md) | Open questions, placeholders and follow-ups |
+| [`docs/DESIGN.md`](docs/DESIGN.md) | Design system: tokens, components, layouts, motion, accessibility |
+| [`docs/RESIDENT_UX_BRIEF.md`](docs/RESIDENT_UX_BRIEF.md) | Resident UX principles and mobile patterns |
+| [`docs/REDESIGN_NOTES.md`](docs/REDESIGN_NOTES.md) | Open questions, placeholders, and barangay confirmations |
 | [`docs/project-context.md`](docs/project-context.md) | Thesis background and scope |
-| [`docs/presentation-guide.md`](docs/presentation-guide.md) | Demo script for the defense (partly outdated) |
+| [`supabase/DATABASE_FIXES.md`](supabase/DATABASE_FIXES.md) | Database setup, RLS architecture, and super-admin bootstrapping |

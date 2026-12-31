@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:05,460
+Next, the resident files a community concern under complaints and incident reports.
+
+2
+00:00:06,400 --> 00:00:11,800
+As the report is submitted, a Capitan runs real-time emergency keyword detection alongside
+
+3
+00:00:11,800 --> 00:00:17,660
+server-side Gemini urgency and category screening, masking mobile numbers and email addresses
+
+4
+00:00:17,660 --> 00:00:19,760
+before any AI call is made.
+
+5
+00:00:20,680 --> 00:00:26,120
+If the AI service is ever unavailable, the rule-based screening layer automatically takes
+
+6
+00:00:26,120 --> 00:00:28,340
+over so urgent reports are never missed.

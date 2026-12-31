@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,060
+Beyond daily requests, e-capit and centralizes BarongoE records and planning.
+
+2
+00:00:05,840 --> 00:00:16,160
+The resident and household registry includes Jero Winkler similarity matching to flag potential duplicate records for human review, never automurging or auto deleting data.
+
+3
+00:00:17,100 --> 00:00:28,780
+Staff also verify new resident sign-ups under accounts, match qualified households to assistance initiatives under programs, and maintain ASCAP's responses under chat button knowledge.
+
+4
+00:00:28,780 --> 00:00:45,120
+For local officials, the trans module provides historical volume analytics and 30-day demand for casting as a planning aid for staffing and community programs, while the reports module exports printable HTML and CSV summaries.

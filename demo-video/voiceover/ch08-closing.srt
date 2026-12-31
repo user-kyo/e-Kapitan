@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:05,380
+To summarize, e-capita now delivers an end-to-end working platform across guest,
+
+2
+00:00:05,760 --> 00:00:11,940
+resident, staff, admin, and super admin workflows. Back by live super base persistence,
+
+3
+00:00:12,700 --> 00:00:15,800
+real-time updates, and explainable advisory AI.
+
+4
+00:00:16,780 --> 00:00:22,640
+The remaining items before full-berongly pilot deployment are configuring production SMS and
+
+5
+00:00:22,640 --> 00:00:28,460
+email delivery keys, adding capture protection on public forms, and inserting the finalized
+
+6
+00:00:28,460 --> 00:00:36,460
+official details and seals for borongly STO. Angel, thank you for reviewing this progress update.
