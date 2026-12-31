@@ -1,0 +1,9 @@
+node_modules/
+.venv/
+captures/
+out/
+voiceover/*.mp3
+voiceover/*.wav
+.env.demo
+hyperframes/assets/captures/
+hyperframes/assets/voiceover/

@@ -1,0 +1,17 @@
+{
+  "name": "ekapitan-demo-video",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "doctor": "hyperframes doctor",
+    "preview": "hyperframes preview",
+    "render": "hyperframes render"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "ffprobe-static": "^3.1.0",
+    "hyperframes": "latest",
+    "playwright-core": "^1.52.0"
+  }
+}

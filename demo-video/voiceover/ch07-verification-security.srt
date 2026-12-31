@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:06,080
+Every approved certificate is stamped with the SHA 256 hash and a scanable QR code.
+
+2
+00:00:07,340 --> 00:00:12,860
+External offices or residence can open the verification page or scan the QR code to confirm
+
+3
+00:00:12,860 --> 00:00:17,040
+that the printed document matches the Borongli's official database record.
+
+4
+00:00:17,860 --> 00:00:24,000
+To align with the Data Privacy Act of 2012, every sensitive action and resident record
+
+5
+00:00:24,000 --> 00:00:26,960
+access is written to a non-editable audit log.
+
+6
+00:00:27,680 --> 00:00:33,500
+Finally, super admins manage staff accounts under users and permissions, generating
+
+7
+00:00:33,500 --> 00:00:38,720
+single-use invite links and assigning granular role-based access areas per staff member.

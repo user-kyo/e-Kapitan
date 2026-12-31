@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:11,240
+Switching to the Borongi staff and admin portal on desktop, the overview dashboard surfaces live metrics, pending items, and real-time notifications powered by Superbase.
+
+2
+00:00:12,220 --> 00:00:18,820
+In Document requests, the clearance just submitted by the resident appears immediately in a prioritize queue.
+
+3
+00:00:18,820 --> 00:00:30,280
+Every priority score is explainable, showing staff why an item is ranked higher, and staff retain full authority to review requirements, approve, and release the certificate.
+
+4
+00:00:31,460 --> 00:00:42,720
+In complaints, the AI screen incident displays its suggested urgency, category, and recommended committee official, including substitute handling when an official is unavailable.
+
+5
+00:00:43,820 --> 00:00:47,840
+All automation remains strictly advisory until confirmed by staff.
+
+6
+00:00:48,620 --> 00:00:54,640
+Dedicated queues also organize printing, court bookings, and haul visits in one desk.

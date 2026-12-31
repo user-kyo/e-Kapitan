@@ -321,9 +321,7 @@ export const Notice: React.FC<{ text: string; rippleDelay?: number }> = ({ text,
 };
 
 /** Device-style frame that every preview sits in. */
-export const PreviewFrame: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => {
-  const t = useT();
-  return (
+export const PreviewFrame: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => (
   <div className={`bg-surface border border-hairline rounded-card shadow-float overflow-hidden ${className}`}>
     <div className="flex items-center gap-1.5 px-4 h-9 border-b border-hairline bg-mist" aria-hidden="true">
       <span className="w-2.5 h-2.5 rounded-full bg-hairline" />
@@ -333,5 +331,4 @@ export const PreviewFrame: React.FC<{ children: React.ReactNode; className?: str
     </div>
     <div className="p-4 sm:p-5">{children}</div>
   </div>
-  );
-};
+);

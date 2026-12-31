@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:05,040
+Now let us follow a verified resident signing in on a mobile phone.
+
+2
+00:00:05,460 --> 00:00:09,920
+Because eCapitan is designed for senior citizens on budget Android devices,
+
+3
+00:00:10,640 --> 00:00:14,280
+residents can enable large text mode, switch to dark mode,
+
+4
+00:00:14,660 --> 00:00:17,700
+or toggle between English and Filipino at any time,
+
+5
+00:00:18,040 --> 00:00:22,260
+with touch targets meeting WCAG 2.1 AA standards.
+
+6
+00:00:23,280 --> 00:00:27,080
+From the Services Hub, the resident opens the document request
+
+7
+00:00:27,080 --> 00:00:32,480
+to request a borongally clearance, completes the required details, and submits.
+
+8
+00:00:33,500 --> 00:00:37,420
+Fease continue to follow the borongous manual hall payment procedure.
+
+9
+00:00:38,400 --> 00:00:43,740
+Immediately, the request appears in my requests with a live reference number and status tracker.
+
+10
+00:00:44,800 --> 00:00:48,700
+From the same hub, residents can also send free print jobs,
+
+11
+00:00:48,700 --> 00:00:52,540
+reserve the covered court, and schedule borongally hall visits.

@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:02,640
+because Borongay STO.
+
+2
+00:00:03,020 --> 00:00:05,660
+Angel also serves visitors and non-residents,
+
+3
+00:00:06,160 --> 00:00:11,260
+a capital provides a restricted guest mode that never exposes private resident records.
+
+4
+00:00:12,240 --> 00:00:15,520
+From a mobile browser, a guest can read public announcements,
+
+5
+00:00:16,080 --> 00:00:20,360
+view the Borongay official's directory with consented public fields only,
+
+6
+00:00:20,880 --> 00:00:23,080
+track any request by its reference number,
+
+7
+00:00:23,480 --> 00:00:25,820
+or report a concern mark as unverified.
+
+8
+00:00:26,780 --> 00:00:32,140
+Guests and residents can also consult ASCAP, our Co-Borongay AI assistant.
+
+9
+00:00:33,160 --> 00:00:38,120
+Powered by TFIDF retrieval and Gemini with automatic PII masking,
+
+10
+00:00:38,360 --> 00:00:42,300
+ASCAP answers strictly from the Borongay's own configured knowledge base,
+
+11
+00:00:42,940 --> 00:00:44,300
+services, and announcements.
